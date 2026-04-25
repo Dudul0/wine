@@ -1,0 +1,148 @@
+{
+  "wines": [
+    {
+      "id": "disstresso-matrasa-dry",
+      "brand": "DISSTRESSO",
+      "name": "Matrasa",
+      "type": "Dry",
+      "color": "Red",
+      "alc_vol": "13.5%",
+      "sugar_content": "< 4 g/L",
+      "temp_service": "16-18°C",
+      "calories": "85 kcal/100ml",
+      "volumes": ["0.375L", "0.75L", "1.5L"],
+      "tasting_notes": {
+        "aroma": "Deep notes of ripe black cherries, blackberries, and subtle hints of tobacco with a delicate spice finish.",
+        "palate": "Full-bodied with velvety tannins, dark fruit flavors, and a long, elegant finish.",
+        "pairing": "Grilled lamb, aged cheeses, and hearty stews."
+      },
+      "description": "A distinguished dry red wine crafted from the indigenous Matrasa grape, grown in the sun-drenched vineyards of the Akhal region. This wine embodies the essence of Turkmen terroir with its bold character and refined elegance."
+    },
+    {
+      "id": "disstresso-matrasa-semi-dry",
+      "brand": "DISSTRESSO",
+      "name": "Matrasa",
+      "type": "Semi-dry",
+      "color": "Red",
+      "alc_vol": "12.5%",
+      "sugar_content": "12-18 g/L",
+      "temp_service": "14-16°C",
+      "calories": "92 kcal/100ml",
+      "volumes": ["0.375L", "0.75L", "1.5L"],
+      "tasting_notes": {
+        "aroma": "Inviting bouquet of red currants, wild berries, and a whisper of vanilla with floral undertones.",
+        "palate": "Medium-bodied with soft tannins, balanced sweetness, and notes of dried fruits.",
+        "pairing": "Roasted poultry, Mediterranean cuisine, and mild blue cheeses."
+      },
+      "description": "A harmonious semi-dry red wine from the Matrasa varietal, offering a perfect balance between fruit-forward sweetness and dry sophistication. Crafted using traditional methods with modern Italian equipment."
+    },
+    {
+      "id": "disstresso-terbash-dry",
+      "brand": "DISSTRESSO",
+      "name": "Terbash",
+      "type": "Dry",
+      "color": "White",
+      "alc_vol": "12.0%",
+      "sugar_content": "< 4 g/L",
+      "temp_service": "8-10°C",
+      "calories": "78 kcal/100ml",
+      "volumes": ["0.375L", "0.75L"],
+      "tasting_notes": {
+        "aroma": "Crisp notes of green apple, citrus zest, and white flowers with mineral undertones.",
+        "palate": "Light and refreshing with bright acidity, hints of pear, and a clean, lingering finish.",
+        "pairing": "Fresh seafood, light salads, and creamy pasta dishes."
+      },
+      "description": "An exquisite dry white wine from the rare Terbash grape, indigenous to Turkmenistan. The unique terroir of the Kopetdag foothills imparts a distinctive minerality and freshness to this elegant wine."
+    },
+    {
+      "id": "disstresso-cabernet-sauvignon",
+      "brand": "DISSTRESSO",
+      "name": "Gara-Uzum",
+      "type": "Dry",
+      "color": "Red",
+      "alc_vol": "14.0%",
+      "sugar_content": "< 4 g/L",
+      "temp_service": "16-18°C",
+      "calories": "88 kcal/100ml",
+      "volumes": ["0.75L", "1.5L"],
+      "tasting_notes": {
+        "aroma": "Complex layers of blackcurrant, cedar, and dark chocolate with hints of eucalyptus.",
+        "palate": "Full-bodied and structured with firm tannins, cassis notes, and a prolonged velvety finish.",
+        "pairing": "Prime beef, venison, and mature hard cheeses."
+      },
+      "description": "A world-class Cabernet Sauvignon that showcases the exceptional growing conditions of the Akhal region. The warm days and cool mountain nights create wines of remarkable depth and complexity."
+    },
+    {
+      "id": "argamak-muscat-white",
+      "brand": "ARGAMAK",
+      "name": "Muscat White",
+      "type": "Semi-sweet",
+      "color": "White",
+      "alc_vol": "11.5%",
+      "sugar_content": "35-50 g/L",
+      "temp_service": "6-8°C",
+      "calories": "110 kcal/100ml",
+      "volumes": ["0.375L", "0.75L"],
+      "tasting_notes": {
+        "aroma": "Intoxicating perfume of orange blossom, lychee, and rose petals with honeyed notes.",
+        "palate": "Lusciously sweet yet balanced, with flavors of tropical fruits and a silky, aromatic finish.",
+        "pairing": "Fruit desserts, foie gras, and spicy Asian cuisine."
+      },
+      "description": "A captivating semi-sweet white wine made from Muscat grapes cultivated in the unique microclimate where the Karakum desert meets the Kopetdag mountains. Its aromatic intensity is a testament to this extraordinary terroir."
+    },
+    {
+      "id": "argamak-matrasa-dry",
+      "brand": "ARGAMAK",
+      "name": "Matrasa",
+      "type": "Dry",
+      "color": "Red",
+      "alc_vol": "13.0%",
+      "sugar_content": "< 4 g/L",
+      "temp_service": "16-18°C",
+      "calories": "83 kcal/100ml",
+      "volumes": ["0.375L", "0.75L", "1.5L"],
+      "tasting_notes": {
+        "aroma": "Rich aromas of plum, dried herbs, and subtle earthiness with a touch of oak.",
+        "palate": "Medium to full-bodied with smooth tannins, dark fruit character, and a spicy finish.",
+        "pairing": "Grilled meats, mushroom risotto, and aged Gouda."
+      },
+      "description": "The ARGAMAK expression of Matrasa celebrates the wild spirit of the legendary Akhal-Teke horse. This robust red wine captures the untamed beauty of Turkmenistan's ancient winemaking heritage."
+    },
+    {
+      "id": "argamak-terbash-dry",
+      "brand": "ARGAMAK",
+      "name": "Terbash",
+      "type": "Dry",
+      "color": "White",
+      "alc_vol": "11.5%",
+      "sugar_content": "< 4 g/L",
+      "temp_service": "8-10°C",
+      "calories": "75 kcal/100ml",
+      "volumes": ["0.75L"],
+      "tasting_notes": {
+        "aroma": "Delicate notes of white peach, almond blossom, and fresh herbs with a saline edge.",
+        "palate": "Crisp and elegant with citrus flavors, subtle nuttiness, and a refreshing mineral finish.",
+        "pairing": "Grilled fish, sushi, and light appetizers."
+      },
+      "description": "A refined expression of the Terbash grape from the ARGAMAK collection. The ancient soils of the Akhal region lend a unique mineral character to this pristine white wine."
+    },
+    {
+      "id": "argamak-gara-uzum",
+      "brand": "ARGAMAK",
+      "name": "Gara-Uzum",
+      "type": "Dry",
+      "color": "Red",
+      "alc_vol": "13.5%",
+      "sugar_content": "< 4 g/L",
+      "temp_service": "16-18°C",
+      "calories": "86 kcal/100ml",
+      "volumes": ["0.75L", "1.5L"],
+      "tasting_notes": {
+        "aroma": "Intense bouquet of black cherry, leather, and toasted oak with violet undertones.",
+        "palate": "Well-structured with polished tannins, layers of dark fruit, and a persistent finish.",
+        "pairing": "Braised short ribs, truffle dishes, and dark chocolate."
+      },
+      "description": "A distinguished Cabernet Sauvignon bearing the ARGAMAK name, crafted with precision using state-of-the-art Italian winemaking equipment. Each bottle tells the story of Turkmenistan's emerging wine excellence."
+    }
+  ]
+}
