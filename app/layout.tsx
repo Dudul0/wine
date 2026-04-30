@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Cormorant_Garamond } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider'
 import './globals.css'
 
 const inter = Inter({ 
@@ -59,7 +60,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${cormorant.variable} bg-background`}>
       <body className="font-sans antialiased min-h-screen">
-        {children}
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

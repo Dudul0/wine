@@ -1,285 +1,112 @@
 'use client'
 
-import { useRef, useState } from 'react'
-import { motion, useInView } from 'framer-motion'
-import { Send, MapPin, Mail, Phone } from 'lucide-react'
+import { useLayoutEffect, useRef } from 'react'
+import Link from 'next/link'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
+
+const socialLinks = [
+  { href: 'mailto:export@parahatwinery.tm', label: 'export@parahatwinery.tm' },
+  { href: 'https://instagram.com', label: 'Instagram' },
+  { href: 'https://maps.google.com', label: 'Akhal Region, Turkmenistan' },
+]
 
 export function ContactSection() {
-  const sectionRef = useRef<HTMLDivElement>(null)
-  const isInView = useInView(sectionRef, { once: true, margin: '-100px' })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500))
-    setIsSubmitting(false)
-    setIsSubmitted(true)
-  }
+  useLayoutEffect(() => {
+    if (!sectionRef.current) return
+
+    const ctx = gsap.context(() => {
+      const magneticLinks = gsap.utils.toArray<HTMLElement>('[data-magnetic-social]')
+      const cleanups: Array<() => void> = []
+
+      gsap.set('.contact-headline-line', { yPercent: 115, opacity: 0, willChange: 'transform, opacity' })
+      gsap.set('.contact-sub, .contact-meta, .contact-link', { y: 28, opacity: 0, willChange: 'transform, opacity' })
+
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 76%',
+          end: 'bottom bottom',
+          scrub: 1.05,
+        },
+      })
+        .to('.contact-headline-line', { yPercent: 0, opacity: 1, stagger: 0.08, duration: 0.75, ease: 'power3.out' }, 0.04)
+        .to('.contact-sub', { y: 0, opacity: 1, duration: 0.45 }, 0.12)
+        .to('.contact-meta', { y: 0, opacity: 1, duration: 0.45 }, 0.18)
+        .to('.contact-link', { y: 0, opacity: 1, stagger: 0.08, duration: 0.5 }, 0.2)
+
+      magneticLinks.forEach((item) => {
+        const xTo = gsap.quickTo(item, 'x', { duration: 0.3, ease: 'power3.out' })
+        const yTo = gsap.quickTo(item, 'y', { duration: 0.3, ease: 'power3.out' })
+
+        const onMove = (event: PointerEvent) => {
+          const rect = item.getBoundingClientRect()
+          const x = (event.clientX - rect.left) / rect.width - 0.5
+          const y = (event.clientY - rect.top) / rect.height - 0.5
+          xTo(x * 14)
+          yTo(y * 10)
+        }
+
+        const onLeave = () => {
+          xTo(0)
+          yTo(0)
+        }
+
+        item.addEventListener('pointermove', onMove)
+        item.addEventListener('pointerleave', onLeave)
+        cleanups.push(() => {
+          item.removeEventListener('pointermove', onMove)
+          item.removeEventListener('pointerleave', onLeave)
+        })
+      })
+
+      return () => cleanups.forEach((cleanup) => cleanup())
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
 
   return (
-    <section
-      id="contact"
-      ref={sectionRef}
-      className="relative py-32 lg:py-40 bg-graphite"
-    >
-      {/* Background Image */}
-      <div className="absolute inset-0 opacity-10">
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: `url('/images/hero-vineyard.jpg')`,
-          }}
-        />
+    <section id="contact" ref={sectionRef} className="relative overflow-hidden bg-[#020307] py-28 md:py-36">
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(212,175,55,0.14)_0%,rgba(5,7,11,0.8)_46%,rgba(2,3,7,1)_100%)]" />
+        <div className="absolute inset-0 opacity-20 [background:repeating-linear-gradient(90deg,transparent_0px,transparent_2px,rgba(255,255,255,0.03)_3px,transparent_4px)]" />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-t from-graphite via-graphite/90 to-graphite" />
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-10">
+        <div className="border-t border-gold/25 pt-10 md:pt-14">
+          <p className="contact-sub mb-5 text-[10px] uppercase tracking-[0.34em] text-gold/78 md:text-xs">Contact</p>
 
-      <div className="container mx-auto px-6 lg:px-12 relative z-10">
-        {/* Section Header */}
-        <div className="max-w-4xl mx-auto text-center mb-16 lg:mb-20">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8 }}
-            className="inline-block text-gold text-xs tracking-[0.4em] uppercase mb-6"
-          >
-            Partner With Us
-          </motion.span>
+          <h2 className="mb-5 max-w-5xl font-serif text-[clamp(2.2rem,6.3vw,6.4rem)] leading-[0.9] tracking-tight text-cream">
+            {['Pour', 'Turkmenistan', 'Into', 'Your', 'Market.'].map((line) => (
+              <span key={line} className="mr-[0.14em] inline-block overflow-hidden pb-[0.06em]">
+                <span className="contact-headline-line inline-block">{line}</span>
+              </span>
+            ))}
+          </h2>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="font-serif text-4xl md:text-5xl lg:text-6xl text-cream mb-6"
-          >
-            Request Export Conditions
-          </motion.h2>
+          <p className="contact-meta mb-12 max-w-3xl text-sm leading-relaxed text-cream/68 md:text-base">
+            Export partnerships for Argamak and Disstresso. Dedicated allocation support, custom market strategy, and
+            direct coordination from the Akhal cellar team.
+          </p>
 
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={isInView ? { scaleX: 1 } : {}}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="w-24 h-px bg-gold mx-auto mb-6"
-          />
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-cream/60 text-base md:text-lg max-w-xl mx-auto"
-          >
-            Interested in bringing Turkmenistan&apos;s finest wines to your market? 
-            We&apos;d love to discuss partnership opportunities.
-          </motion.p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 max-w-6xl mx-auto">
-          {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.3 }}
-          >
-            {isSubmitted ? (
-              <div className="h-full flex items-center justify-center p-8 border border-gold/30">
-                <div className="text-center">
-                  <div className="w-16 h-16 rounded-full border border-gold flex items-center justify-center mx-auto mb-6">
-                    <motion.div
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      transition={{ type: 'spring', bounce: 0.5 }}
-                    >
-                      <Send className="w-6 h-6 text-gold" />
-                    </motion.div>
-                  </div>
-                  <h3 className="font-serif text-2xl text-cream mb-3">
-                    Thank You
-                  </h3>
-                  <p className="text-cream/60 text-sm">
-                    Your inquiry has been received. Our export team will contact you within 48 hours.
-                  </p>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-[10px] tracking-[0.2em] uppercase text-gold/70 mb-2">
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      className="w-full px-4 py-3 bg-transparent border border-gold/30 text-cream text-sm focus:border-gold focus:outline-none transition-colors placeholder:text-cream/30"
-                      placeholder="John Smith"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] tracking-[0.2em] uppercase text-gold/70 mb-2">
-                      Company *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      className="w-full px-4 py-3 bg-transparent border border-gold/30 text-cream text-sm focus:border-gold focus:outline-none transition-colors placeholder:text-cream/30"
-                      placeholder="Wine Imports Ltd."
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-[10px] tracking-[0.2em] uppercase text-gold/70 mb-2">
-                      Email *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      className="w-full px-4 py-3 bg-transparent border border-gold/30 text-cream text-sm focus:border-gold focus:outline-none transition-colors placeholder:text-cream/30"
-                      placeholder="john@company.com"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] tracking-[0.2em] uppercase text-gold/70 mb-2">
-                      Country *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      className="w-full px-4 py-3 bg-transparent border border-gold/30 text-cream text-sm focus:border-gold focus:outline-none transition-colors placeholder:text-cream/30"
-                      placeholder="United Kingdom"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[10px] tracking-[0.2em] uppercase text-gold/70 mb-2">
-                    Products of Interest
-                  </label>
-                  <select
-                    className="w-full px-4 py-3 bg-graphite border border-gold/30 text-cream text-sm focus:border-gold focus:outline-none transition-colors"
-                  >
-                    <option value="">Select a collection</option>
-                    <option value="disstresso">DISSTRESSO Collection</option>
-                    <option value="argamak">ARGAMAK Collection</option>
-                    <option value="both">Both Collections</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-[10px] tracking-[0.2em] uppercase text-gold/70 mb-2">
-                    Message
-                  </label>
-                  <textarea
-                    rows={4}
-                    className="w-full px-4 py-3 bg-transparent border border-gold/30 text-cream text-sm focus:border-gold focus:outline-none transition-colors resize-none placeholder:text-cream/30"
-                    placeholder="Tell us about your import requirements..."
-                  />
-                </div>
-
-                <motion.button
-                  type="submit"
-                  disabled={isSubmitting}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="w-full gold-shimmer relative px-8 py-4 border border-gold text-gold text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:bg-gold hover:text-graphite disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <div className="w-4 h-4 border-2 border-gold/30 border-t-gold rounded-full animate-spin" />
-                      Sending...
-                    </>
-                  ) : (
-                    <>
-                      <Send size={14} />
-                      Submit Inquiry
-                    </>
-                  )}
-                </motion.button>
-              </form>
-            )}
-          </motion.div>
-
-          {/* Contact Information */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="space-y-8"
-          >
-            {/* Info Cards */}
-            <div className="space-y-4">
-              <div className="p-6 border border-gold/20 bg-graphite-light/30 group hover:border-gold/40 transition-colors">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 border border-gold/30 text-gold">
-                    <MapPin size={20} />
-                  </div>
-                  <div>
-                    <h4 className="font-serif text-lg text-cream mb-1">Winery & Headquarters</h4>
-                    <p className="text-cream/60 text-sm leading-relaxed">
-                      Akhal Region, Kopetdag Foothills<br />
-                      Turkmenistan, 744000
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-6 border border-gold/20 bg-graphite-light/30 group hover:border-gold/40 transition-colors">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 border border-gold/30 text-gold">
-                    <Mail size={20} />
-                  </div>
-                  <div>
-                    <h4 className="font-serif text-lg text-cream mb-1">Export Inquiries</h4>
-                    <p className="text-cream/60 text-sm">
-                      export@parahatwinery.tm
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-6 border border-gold/20 bg-graphite-light/30 group hover:border-gold/40 transition-colors">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 border border-gold/30 text-gold">
-                    <Phone size={20} />
-                  </div>
-                  <div>
-                    <h4 className="font-serif text-lg text-cream mb-1">International Sales</h4>
-                    <p className="text-cream/60 text-sm">
-                      +993 12 XXX XXXX
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Additional Info */}
-            <div className="p-6 border border-gold/30 bg-burgundy/10">
-              <h4 className="font-serif text-xl text-cream mb-4">
-                Why Partner With PARAHAT?
-              </h4>
-              <ul className="space-y-3 text-cream/70 text-sm">
-                <li className="flex items-start gap-3">
-                  <span className="text-gold">✓</span>
-                  Exclusive indigenous grape varieties unavailable elsewhere
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-gold">✓</span>
-                  Italian winemaking equipment ensuring consistent quality
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-gold">✓</span>
-                  Flexible MOQ for new market entry
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-gold">✓</span>
-                  Full export documentation and logistics support
-                </li>
-              </ul>
-            </div>
-          </motion.div>
+          <div className="grid gap-8 md:grid-cols-3">
+            {socialLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                data-magnetic-social
+                className="contact-link group relative inline-flex w-fit items-center overflow-hidden border-b border-gold/25 pb-2 text-xs uppercase tracking-[0.24em] text-cream/78 transition-colors duration-300 hover:text-cream md:text-sm"
+              >
+                <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-linear-to-r from-gold/60 via-gold to-gold/60 transition-transform duration-500 ease-out group-hover:scale-x-100" />
+                <span className="absolute inset-0 -z-10 bg-[radial-gradient(65%_140%_at_50%_120%,rgba(212,175,55,0.28)_0%,rgba(212,175,55,0)_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                {link.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>
